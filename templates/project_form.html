@@ -1,0 +1,170 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+
+{% block title %}
+    {% if object %}
+        Edit Project
+    {% else %}
+        Create Project
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card border-0 shadow-sm">  <!-- Changed shadow-lg to shadow-sm -->
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <div class="icon-circle bg-primary-soft mb-3">  <!-- Changed class name -->
+                        <i class="bi bi-kanban-fill text-primary" style="font-size: 1.75rem;"></i>
+                    </div>
+                    <h2 class="h3 text-gray-800 mb-2">  <!-- Changed from gray-900 to 800 -->
+                        {% if object %}
+                            Edit Project
+                        {% else %}
+                            Create New Project
+                        {% endif %}
+                    </h2>
+                    <p class="text-gray-600 mb-0">  <!-- Changed from muted to gray-600 -->
+                        Fill in the details below to {% if object %}update{% else %}create{% endif %} your project
+                    </p>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                
+                    <div class="mb-3">
+                        <label for="{{ form.name.id_for_label }}" class="form-label fw-semibold">Project Name</label>
+                        {% render_field form.name class="form-control py-2 placeholder-light" placeholder="e.g., Website Redesign" %}
+                    </div>
+                
+                    <div class="mb-4">
+                        <label for="{{ form.description.id_for_label }}" class="form-label fw-semibold">
+                            Description
+                        </label>
+                        {% render_field form.description class="form-control py-2 placeholder-light" rows="5" placeholder="Describe the project goals, scope, and any important details..." %}
+                        <div class="form-text text-muted mt-1">
+                            This helps team members understand the project.
+                        </div>
+                    </div>
+                
+                    <div class="d-flex justify-content-between align-items-center mt-5 pt-4 border-top">
+                        {% if object %}
+                        <a href="{% url 'home:project_detail' object.pk %}" class="btn btn-light px-4 py-2">
+                            <i class="bi bi-arrow-left me-2"></i>Cancel
+                        </a>
+                        {% else %}
+                        <a href="{% url 'home:project_list' %}" class="btn btn-light px-4 py-2">
+                            <i class="bi bi-arrow-left me-2"></i>Cancel
+                        </a>
+                        {% endif %}
+                        <button type="submit" class="btn btn-primary px-4 py-2">
+                            <i class="bi bi-check-circle me-2"></i>{% if object %}Update Project{% else %}Create Project{% endif %}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    :root {
+        --primary: #4f46e5;  /* Changed primary color to indigo-600 */
+        --primary-soft: #e0e7ff;  /* indigo-50 */
+        --text-gray-700: #374151;
+        --text-gray-600: #4b5563;
+        --text-gray-500: #6b7280;
+        --border-gray-200: #e5e7eb;
+    }
+    
+    .form-control {
+        border: 1px solid var(--border-gray-200);
+        transition: all 0.2s ease;
+    }
+    
+    .form-control:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+    }
+    
+    .card {
+        border-radius: 0.75rem;
+        border: 1px solid var(--border-gray-200);  /* Added subtle border */
+    }
+    
+    .btn {
+        border-radius: 0.5rem;
+        font-weight: 500;
+        transition: all 0.2s ease;
+    }
+    
+    .btn-primary {
+        background-color: var(--primary);
+        border-color: var(--primary);
+    }
+    
+    .btn-primary:hover {
+        background-color: #4338ca;  /* indigo-700 */
+        border-color: #4338ca;
+    }
+    
+    .btn-light {
+        background-color: white;
+        border: 1px solid var(--border-gray-200);
+        color: var(--text-gray-700);
+    }
+    
+    .btn-light:hover {
+        background-color: #f9fafb;  /* gray-50 */
+    }
+    
+    .icon-circle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background-color: var(--primary-soft);
+    }
+    
+    /* Dark mode styles */
+    body.dark-mode {
+        --text-gray-700: #e5e7eb;
+        --text-gray-600: #d1d5db;
+        --text-gray-500: #9ca3af;
+        --border-gray-200: #4b5563;
+    }
+    
+    body.dark-mode .card {
+        background-color: #ffffff;
+        border-color: #374151;
+    }
+    
+    body.dark-mode .form-control {
+        background-color: #1f2937;
+        border-color: #4b5563;
+        color: #f3f4f6;
+    }
+    
+    body.dark-mode .btn-light {
+        background-color: #374151;
+        border-color: #4b5563;
+        color: #e5e7eb;
+    }
+    
+    body.dark-mode .btn-light:hover {
+        background-color: #ffffff;
+    }
+
+    .placeholder-light::placeholder {
+        color: #e5e7eb; /* light white */
+        opacity: 1; /* Firefox reduces opacity by default */
+    }
+    
+    body.dark-mode .placeholder-light::placeholder {
+        color: #6b7280; /* slightly darker for dark mode */
+    }
+</style>
+{% endblock %}

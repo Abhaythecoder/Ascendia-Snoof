@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+{% block title %}Welcome{% endblock %}
+
+{% block content %}
+<style>
+    :root {
+        --primary: #4f46e5;
+        --primary-dark: #4338ca;
+        --primary-soft: #e0e7ff;
+        --text-primary: #111827;
+        --text-secondary: #6b7280;
+        --bg-primary: #ffffff;
+        --bg-secondary: #f9fafb;
+        --border-color: #e5e7eb;
+        --success: #007b5e;
+        --success-dark: #014733;
+    }
+
+    .landing-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 75vh;
+        padding: 2rem;
+    }
+
+    .welcome-card {
+        background-color: dark blue;
+        color: white;
+        padding: 3rem;
+        border-radius: 0.75rem;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        max-width: 600px;
+        width: 100%;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .welcome-card h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+    }
+
+    .welcome-card p {
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+    }
+
+    .welcome-btn {
+        background-color: var(--success-dark);
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.5rem;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        display: inline-block;
+        border: none;
+    }
+
+    .welcome-btn:hover {
+        background-color: #022f23;
+        transform: translateY(-1px);
+    }
+
+    /* Dark mode styles */
+    body.dark-mode .welcome-card {
+        background-color: #1f2937;
+        color: #f3f4f6;
+        border-color: #374151;
+    }
+
+    body.dark-mode .welcome-btn {
+        background-color: #014733;
+    }
+
+    body.dark-mode .welcome-btn:hover {
+        background-color: #022f23;
+    }
+</style>
+
+<div class="landing-container">
+    <div class="welcome-card">
+        <div class="icon-circle bg-white-10 mb-4">
+            <i class="bi bi-bug-fill text-white" style="font-size: 1.75rem;"></i>
+        </div>
+        <h1>Internal Issue Tracker for Dev Teams</h1>
+        <p>Revolutionize how your team identifies and resolves issues</p>
+        <a href="{% url 'home:project_list' %}" class="welcome-btn">
+            <i class="bi bi-kanban me-2"></i>View Projects
+        </a>
+    </div>
+</div>
+
+<script>
+    // Add to your existing dark mode script
+    if (localStorage.getItem('darkMode') === 'on') {
+        document.body.classList.add('dark-mode');
+    }
+</script>
+{% endblock %}

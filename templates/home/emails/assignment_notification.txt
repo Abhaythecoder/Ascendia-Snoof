@@ -1,0 +1,9 @@
+Hi {{ user.username }},
+
+You have been assigned a new issue: "{{ issue.title }}"
+Project: {{ issue.project.name }}
+
+View the full issue details here: {{ issue_url }}
+
+--
+This is an automated notification from your Issue Tracker.

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>New Issue Assignment</title>
+</head>
+<body style="font-family: sans-serif; padding: 20px; color: #333;">
+    <h2 style="color: #0056b3;">You've Been Assigned a New Issue!</h2>
+    <p>Hi {{ user.username }},</p>
+    <p>You have been assigned the issue: <strong>{{ issue.title }}</strong></p>
+    <p>This issue is part of the project: <strong>{{ issue.project.name }}</strong></p>
+    <p>You can view the full details and add comments by clicking the button below:</p>
+    <a href="{{ issue_url }}" style="background-color: #007bff; color: white; padding: 10px 15px; text-decoration: none; border-radius: 5px; display: inline-block;">
+        View Issue
+    </a>
+    <p style="margin-top: 30px; font-size: 12px; color: #777;">
+        This is an automated notification from your Issue Tracker.
+    </p>
+</body>
+</html>
